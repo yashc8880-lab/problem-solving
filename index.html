@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7357f6" />
+    <title>SkillSwap - Peer Skill Exchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" data-view="marketplace" aria-label="SkillSwap home">
+        <span class="brand-mark">S<span>↗</span></span>
+        <span>SkillSwap</span>
+      </button>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="marketplace">Marketplace</button>
+        <button class="nav-link" data-view="wallet">Wallet</button>
+        <button class="nav-link" data-view="sessions">My Sessions</button>
+        <button class="nav-link" data-view="desk">Mentor Desk</button>
+        <button class="nav-link" data-view="contact">Contact</button>
+      </nav>
+      <div class="member-switcher">
+        <span class="member-avatar" id="member-avatar">AK</span>
+        <div>
+          <label for="member-select">Viewing as</label>
+          <select id="member-select"></select>
+        </div>
+        <button class="reset-demo" id="reset-demo" title="Reset all SkillSwap demo data">Reset demo</button>
+        <div class="demo-tools">
+          <button class="demo-tools-toggle" id="demo-tools-toggle" type="button" aria-expanded="false" aria-controls="demo-tools-menu">Demo tools</button>
+          <div class="demo-tools-menu" id="demo-tools-menu" role="menu" aria-label="Demo test states" hidden>
+            <strong>Quick test states</strong>
+            <button type="button" role="menuitem" data-demo-action="under-two-hours">Set first active session to 30 min</button>
+            <button type="button" role="menuitem" data-demo-action="past-start">Set first active session to past</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <div class="roll-tag" id="hero-roll-number">ROLL NO: 26CS1047</div>
+          <p class="eyebrow">PEER-TO-PEER LEARNING</p>
+          <h1>Learn something new.<br /><span>Teach something great.</span></h1>
+          <p>Exchange skills with fellow students using time credits.</p>
+          <p class="credit-tip">Earn credits by hosting sessions in <strong>Mentor Desk</strong> when your 10 starting credits run out.</p>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="hero-offers">12</strong><span>Skills available</span></div>
+          <div><strong id="hero-members">8</strong><span>Active members</span></div>
+          <div><strong>10</strong><span>Starting credits</span></div>
+        </div>
+      </section>
+
+      <div id="app"></div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
